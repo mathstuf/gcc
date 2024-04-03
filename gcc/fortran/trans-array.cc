@@ -2337,7 +2337,7 @@ gfc_trans_array_constructor_value (stmtblock_t * pblock,
       gfc_se fse;
       gfc_warning (0, "The structure constructor at %C has been"
 			 " finalized.  This feature was removed by f08/0011."
-			 "  Use -std=f2018 or -std=gnu to eliminate the"
+			 "  Use %<-std=f2018%> or %<-std=gnu%> to eliminate the"
 			 " finalization.");
       attr.pointer = attr.allocatable = 0;
       gfc_init_se (&fse, NULL);
