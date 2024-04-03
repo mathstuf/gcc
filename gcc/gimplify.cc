@@ -2338,7 +2338,7 @@ warn_switch_unreachable_and_auto_init_r (gimple_stmt_iterator *gsi_p,
 
 	  warning_at (gimple_location (stmt), OPT_Wtrivial_auto_var_init,
 		      "%qs cannot be initialized with"
-		      "%<-ftrivial-auto-var_init%>",
+		      " %<-ftrivial-auto-var_init%>",
 		      var_name_str);
 	  break;
        }
