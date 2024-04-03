@@ -4067,7 +4067,7 @@ attr_fnspec::verify ()
 	err = true;
     }
   if (err)
-    internal_error ("invalid fn spec attribute \"%s\"", str);
+    internal_error ("invalid fn spec attribute %qs", str);
 
   /* Now check all parameters.  */
   for (unsigned int i = 0; arg_specified_p (i); i++)
@@ -4106,7 +4106,7 @@ attr_fnspec::verify ()
 	      err = true;
 	}
       if (err)
-	internal_error ("invalid fn spec attribute \"%s\" arg %i", str, i);
+	internal_error ("invalid fn spec attribute %qs arg %i", str, i);
     }
 }
 

@@ -123,12 +123,12 @@ def_target_insn (const char *name, const char *prototype)
       {
 	if (this_opno != opno || (*p != ',' && *p != ')'))
 	  {
-	    error ("invalid prototype for '%s'", name);
+	    error ("invalid prototype for %qs", name);
 	    exit (FATAL_EXIT_CODE);
 	  }
 	if (required_p && required_ops < opno)
 	  {
-	    error ("prototype for '%s' has required operands after"
+	    error ("prototype for %qs has required operands after"
 		   " optional operands", name);
 	    exit (FATAL_EXIT_CODE);
 	  }
@@ -145,7 +145,7 @@ def_target_insn (const char *name, const char *prototype)
 	   parameter name.  */
 	if (strcmp (prototype, "(void)") != 0)
 	  {
-	    error ("argument %d of '%s' did not have the expected name",
+	    error ("argument %d of %qs did not have the expected name",
 		   opno, name);
 	    exit (FATAL_EXIT_CODE);
 	  }
@@ -165,15 +165,15 @@ def_target_insn (const char *name, const char *prototype)
       unsigned int actual_ops = stats.num_generator_args;
       if (opno == required_ops && opno != actual_ops)
 	error_at (get_file_location (insn),
-		  "'%s' must have %d operands (excluding match_dups)",
+		  "%qs must have %d operands (excluding match_dups)",
 		  name, required_ops);
       else if (actual_ops < required_ops)
 	error_at (get_file_location (insn),
-		  "'%s' must have at least %d operands (excluding match_dups)",
+		  "%qs must have at least %d operands (excluding match_dups)",
 		  name, required_ops);
       else if (actual_ops > opno)
 	error_at (get_file_location (insn),
-		  "'%s' must have no more than %d operands"
+		  "%qs must have no more than %d operands"
 		  " (excluding match_dups)", name, opno);
 
       const char *test = XSTR (insn, 2);
@@ -273,7 +273,7 @@ add_insn (md_rtx_info *info)
   hashval_t hash = htab_hash_string (name);
   rtx *slot = insns->find_slot_with_hash (name, hash, INSERT);
   if (*slot)
-    error_at (info->loc, "duplicate definition of '%s'", name);
+    error_at (info->loc, "duplicate definition of %qs", name);
   else
     *slot = def;
 }

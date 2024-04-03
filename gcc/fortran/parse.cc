@@ -3658,7 +3658,7 @@ parse_union (void)
           /* Add a component to the union for each map. */
           if (!gfc_add_component (un, gfc_new_block->name, &c))
             {
-              gfc_internal_error ("failed to create map component '%s'",
+              gfc_internal_error ("failed to create map component %qs",
                   gfc_new_block->name);
               reject_statement ();
               return;
@@ -3691,7 +3691,7 @@ parse_union (void)
   pop_state ();
   if (!gfc_add_component (gfc_current_block (), un->name, &c))
     {
-      gfc_internal_error ("failed to create union component '%s'", un->name);
+      gfc_internal_error ("failed to create union component %qs", un->name);
       reject_statement ();
       return;
     }

@@ -262,7 +262,7 @@ fixup_insn_uid::apply (function_reader *reader) const
       const char *op_name = get_operand_name (m_rtx, m_operand_idx);
       if (op_name)
 	error_at (m_loc,
-		  "insn with UID %i not found for operand %i (`%s') of insn %i",
+		  "insn with UID %i not found for operand %i (%qs) of insn %i",
 		  m_insn_uid, m_operand_idx, op_name, INSN_UID (m_rtx));
       else
 	error_at (m_loc,
@@ -1198,7 +1198,7 @@ function_reader::extra_parsing_for_operand_code_0 (rtx x, int idx)
 	     [bb %d].  */
 	  file_location bb_loc = read_name (&name);
 	  if (strcmp (name.string, "bb"))
-	    error_at (bb_loc, "was expecting `%s'", "bb");
+	    error_at (bb_loc, "was expecting %qs", "bb");
 	  read_name (&name);
 	  int bb_idx = atoi (name.string);
 	  add_fixup_note_insn_basic_block (bb_loc, x, idx,

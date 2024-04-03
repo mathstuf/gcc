@@ -10290,7 +10290,7 @@ get_struct_decl (const char *name, sym_flavor fl, locus *decl,
 
   if (!sym)
     {
-      gfc_internal_error ("Failed to create structure type '%s' at %C", name);
+      gfc_internal_error ("Failed to create structure type %qs at %C", name);
       return false;
     }
 

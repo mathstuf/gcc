@@ -87,7 +87,7 @@ Rust Joined RejectNegative Enum(frust_crate_type) Var(flag_rust_crate_type)
 -frust-crate-type=[bin|lib|rlib|dylib|cdylib|staticlib|proc-macro]     Crate type to emit
 
 Enum
-Name(frust_crate_type) Type(int) UnknownError(unknown crate type: '%qs')
+Name(frust_crate_type) Type(int) UnknownError(unknown crate type: %qs)
 
 EnumValue
 Enum(frust_crate_type) String(bin) Value(0)

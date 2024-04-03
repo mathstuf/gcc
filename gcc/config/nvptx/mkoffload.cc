@@ -792,7 +792,7 @@ main (int argc, char **argv)
 
   out = fopen (ptx_cfile_name, "w");
   if (!out)
-    fatal_error (input_location, "cannot open '%s'", ptx_cfile_name);
+    fatal_error (input_location, "cannot open %qs", ptx_cfile_name);
 
   /* PR libgomp/65099: Currently, we only support offloading in 64-bit
      configurations.  */

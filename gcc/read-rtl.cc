@@ -487,8 +487,8 @@ map_attr_string (file_location loc, const char *p, mapping **iterator_out = 0)
 	  const char *string = iterator->group->get_c_token (number);
 	  if (res && strcmp (string, res->string) != 0)
 	    {
-	      error_at (loc, "ambiguous attribute '%s'; could be"
-			" '%s' (via '%s:%s') or '%s' (via '%s:%s')",
+	      error_at (loc, "ambiguous attribute %qs; could be"
+			" %qs (via '%s:%s') or %qs (via '%s:%s')",
 			attr, res->string, prev->name, attr,
 			string, iterator->name, attr);
 	      return res;
@@ -518,8 +518,8 @@ map_attr_string (file_location loc, const char *p, mapping **iterator_out = 0)
 	      {
 		if (res && strcmp (v->string, res->string) != 0)
 		  {
-		    error_at (loc, "ambiguous attribute '%s'; could be"
-			      " '%s' (via '%s:%s') or '%s' (via '%s:%s')",
+		    error_at (loc, "ambiguous attribute %qs; could be"
+			      " %qs (via '%s:%s') or %qs (via '%s:%s')",
 			      attr, res->string, prev->name, attr,
 			      v->string, iterator->name, attr);
 		    return v;

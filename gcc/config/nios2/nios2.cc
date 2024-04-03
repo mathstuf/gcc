@@ -1314,7 +1314,7 @@ nios2_handle_custom_fpu_cfg (const char *cfgname, const char *endp,
     }
   else
     warning (0, "ignoring unrecognized switch %<-mcustom-fpu-cfg%> "
-	     "value %<%s%>", cfgname);
+	     "value %qs", cfgname);
 
   /* Guard against errors in the standard configurations.  */
   nios2_custom_check_insns ();

@@ -201,7 +201,7 @@ lookup_concrete_semantic (const char *name)
   if (strcmp (name, "check_maybe_continue") == 0
       || strcmp (name, "maybe") == 0)
     return CCS_MAYBE;
-  error ("'%s' is not a valid explicit concrete semantic", name);
+  error ("%qs is not a valid explicit concrete semantic", name);
   return CCS_INVALID;
 }
 
