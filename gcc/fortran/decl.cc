@@ -9526,7 +9526,7 @@ gfc_match_parameter (void)
   if (gfc_match_char ('(') == MATCH_NO)
     {
       /* With legacy PARAMETER statements, don't expect a terminating ')'.  */
-      if (!gfc_notify_std (GFC_STD_LEGACY, "PARAMETER without '()' at %C"))
+      if (!gfc_notify_std (GFC_STD_LEGACY, "PARAMETER without %<()%> at %C"))
 	return MATCH_NO;
       term = " %t";
     }

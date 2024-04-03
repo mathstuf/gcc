@@ -9094,7 +9094,7 @@ riscv_override_options_internal (struct gcc_options *opts)
      We can only allow TARGET_MIN_VLEN * 8 (LMUL) < 65535.  */
   if (TARGET_MIN_VLEN_OPTS (opts) > 4096)
     sorry ("Current RISC-V GCC does not support VLEN greater than 4096bit for "
-	   "'V' Extension");
+	   "%<V%> Extension");
 
   /* FIXME: We don't support RVV in big-endian for now, we may enable RVV with
      big-endian after finishing full coverage testing.  */

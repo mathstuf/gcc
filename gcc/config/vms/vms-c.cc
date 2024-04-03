@@ -232,7 +232,7 @@ vms_pragma_extern_model (cpp_reader *pfile ATTRIBUTE_UNUSED)
 #if 0
   if (pragma_lex (&x) != CPP_EOF)
     {
-      permerror (input_location, "junk at end of '#pragma extern_model'");
+      permerror (input_location, "junk at end of %<#pragma extern_model%>");
       return;
     }
 #endif
@@ -246,7 +246,7 @@ vms_pragma_message (cpp_reader *pfile ATTRIBUTE_UNUSED)
   /* Completly ignored.  */
 #if 0
   pedwarn (input_location, OPT_Wpragmas,
-           "vms '#pragma __message' is ignored");
+           "vms %<#pragma __message%> is ignored");
 #endif
 }
 

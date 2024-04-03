@@ -854,7 +854,7 @@ void
 function_reader::parse_crtl (file_location loc)
 {
   if (m_have_crtl_directive)
-    error_at (loc, "more than one 'crtl' directive");
+    error_at (loc, "more than one %<crtl%> directive");
   m_have_crtl_directive = true;
 
   /* return_rtx.  */
@@ -1139,7 +1139,7 @@ function_reader::extra_parsing_for_operand_code_0 (rtx x, int idx)
 	{
 	  file_location loc = read_name (&name);
 	  if (strcmp (name.string, "flags"))
-	    error_at (loc, "was expecting `%s'", "flags");
+	    error_at (loc, "was expecting %<flags%>");
 	  read_name (&name);
 	  SYMBOL_REF_FLAGS (x) = strtol (name.string, NULL, 16);
 

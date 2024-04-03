@@ -48948,7 +48948,7 @@ cp_parser_omp_declare_target (cp_parser *parser, cp_token *pragma_tok)
 	      "directive with only %<device_type%> or %<indirect%> clauses");
   if (indirect && device_type && device_type != OMP_CLAUSE_DEVICE_TYPE_ANY)
     error_at (OMP_CLAUSE_LOCATION (clauses),
-	      "%<device_type%> clause must specify 'any' when used with "
+	      "%<device_type%> clause must specify %<any%> when used with "
 	      "an %<indirect%> clause");
 }
 

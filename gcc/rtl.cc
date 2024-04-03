@@ -748,7 +748,7 @@ rtl_check_failed_type1 (const_rtx r, int n, int c1, const char *file, int line,
 			const char *func)
 {
   internal_error
-    ("RTL check: expected elt %d type '%c', have '%c' (rtx %s) in %s, at %s:%d",
+    ("RTL check: expected elt %d type %<%c%>, have %<%c%> (rtx %s) in %s, at %s:%d",
      n, c1, GET_RTX_FORMAT (GET_CODE (r))[n], GET_RTX_NAME (GET_CODE (r)),
      func, trim_filename (file), line);
 }
@@ -758,7 +758,7 @@ rtl_check_failed_type2 (const_rtx r, int n, int c1, int c2, const char *file,
 			int line, const char *func)
 {
   internal_error
-    ("RTL check: expected elt %d type '%c' or '%c', have '%c' (rtx %s) in %s, at %s:%d",
+    ("RTL check: expected elt %d type %<%c%> or %<%c%>, have %<%c%> (rtx %s) in %s, at %s:%d",
      n, c1, c2, GET_RTX_FORMAT (GET_CODE (r))[n], GET_RTX_NAME (GET_CODE (r)),
      func, trim_filename (file), line);
 }
