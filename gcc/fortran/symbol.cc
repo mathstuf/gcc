@@ -1840,10 +1840,10 @@ gfc_add_procedure (symbol_attribute *attr, procedure_type t,
       if (attr->proc == PROC_ST_FUNCTION && t == PROC_INTERNAL
 	  && !gfc_notification_std (GFC_STD_F2008))
 	gfc_error ("%s procedure at %L is already declared as %s "
-		   "procedure. \nF2008: A pointer function assignment "
+		   "procedure.\nF2008: A pointer function assignment "
 		   "is ambiguous if it is the first executable statement "
-		   "after the specification block. Please add any other "
-		   "kind of executable statement before it. FIXME",
+		   "after the specification block.  Please add any other "
+		   "kind of executable statement before it.  FIXME",
 		 gfc_code2string (procedures, t), where,
 		 gfc_code2string (procedures, attr->proc));
       else

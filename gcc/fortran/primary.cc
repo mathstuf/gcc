@@ -285,7 +285,7 @@ match_integer_constant (gfc_expr **result, int signflag)
 
   if (gfc_range_check (e) != ARITH_OK)
     {
-      gfc_error ("Integer too big for its kind at %C. This check can be "
+      gfc_error ("Integer too big for its kind at %C.  This check can be "
 		 "disabled with the option %<-fno-range-check%>");
 
       gfc_free_expr (e);
@@ -3690,7 +3690,7 @@ gfc_match_rvalue (gfc_expr **result)
 	  && !sym->attr.dimension)
 	{
 	  gfc_error ("%qs at %C is the name of a recursive function "
-		     "and so refers to the result variable. Use an "
+		     "and so refers to the result variable.  Use an "
 		     "explicit RESULT variable for direct recursion "
 		     "(12.5.2.1)", sym->name);
 	  return MATCH_ERROR;

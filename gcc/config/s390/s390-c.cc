@@ -948,7 +948,7 @@ s390_resolve_overloaded_builtin (location_t loc,
   if (ob_args_num != in_args_num)
     {
       error_at (loc,
-		"mismatch in number of arguments for builtin %qF. "
+		"mismatch in number of arguments for builtin %qF.  "
 		"Expected: %d got %d", ob_fndecl,
 		ob_args_num, in_args_num);
       return error_mark_node;

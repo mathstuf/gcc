@@ -655,7 +655,7 @@ gfc_match_name (char *buffer, bool gobble_ws)
 
   if (c == '$' && !flag_dollar_ok)
     {
-      gfc_fatal_error ("Invalid character %<$%> at %L. Use %<-fdollar-ok%> to "
+      gfc_fatal_error ("Invalid character %<$%> at %L.  Use %<-fdollar-ok%> to "
 		       "allow it as an extension", &old_loc);
       return MATCH_ERROR;
     }

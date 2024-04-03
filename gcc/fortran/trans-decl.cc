@@ -762,12 +762,12 @@ gfc_finish_var_decl (tree decl, gfc_symbol * sym)
 	gfc_warning (OPT_Wsurprising,
 		     "Array %qs at %L is larger than limit set by "
 		     "%<-fmax-stack-var-size=%>, moved from stack to static "
-		     "storage. This makes the procedure unsafe when called "
-		     "recursively, or concurrently from multiple threads. "
+		     "storage.  This makes the procedure unsafe when called "
+		     "recursively, or concurrently from multiple threads.  "
 		     "Consider increasing the %<-fmax-stack-var-size=%> "
 		     "limit (or use %<-frecursive%>, which implies "
 		     "unlimited %<-fmax-stack-var-size%>) - or change the "
-		     "code to use an ALLOCATABLE array. If the variable is "
+		     "code to use an ALLOCATABLE array.  If the variable is "
 		     "never accessed concurrently, this warning can be "
 		     "ignored, and the variable could also be declared with "
 		     "the SAVE attribute.",

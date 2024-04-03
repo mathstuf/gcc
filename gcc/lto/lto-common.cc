@@ -2086,7 +2086,7 @@ lto_resolution_read (splay_tree file_ids, FILE *resolution, lto_file *file)
   fread (obj_name, sizeof (char), name_len, resolution);
   obj_name[name_len] = '\0';
   if (filename_cmp (obj_name, file->filename) != 0)
-    internal_error ("unexpected file name %s in linker resolution file. "
+    internal_error ("unexpected file name %s in linker resolution file.  "
 		    "Expected %s", obj_name, file->filename);
   if (file->offset != 0)
     {

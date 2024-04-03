@@ -18959,7 +18959,7 @@ cp_parser_template_id (cp_parser *parser,
 	  static bool hint = false;
 	  inform (next_token->location,
 		  "%<<:%> is an alternate spelling for %<[%>."
-		  " Insert whitespace between %<<%> and %<::%>");
+		  "  Insert whitespace between %<<%> and %<::%>");
 	  if (!hint && !flag_permissive)
 	    {
 	      inform (next_token->location, "(if you use %<-fpermissive%> "

@@ -1931,7 +1931,7 @@ gfc_resolve_intrinsic (gfc_symbol *sym, locus *loc)
   if (!gfc_check_intrinsic_standard (isym, &symstd, false, sym->declared_at))
     {
       gfc_error ("The intrinsic %qs declared INTRINSIC at %L is not "
-		 "available in the current standard settings but %s. Use "
+		 "available in the current standard settings but %s.  Use "
 		 "an appropriate %<-std=*%> option or enable "
 		 "%<-fall-intrinsics%> in order to use it.",
 		 sym->name, &sym->declared_at, symstd);

@@ -1710,7 +1710,7 @@ merge_profile_summaries (struct lto_file_decl_data **file_data_vec)
      runs. Such a large value probably imply data corruption anyway.  */
   if (max_runs > INT_MAX / REG_BR_PROB_BASE)
     {
-      sorry ("At most %i profile runs is supported. Perhaps corrupted profile?",
+      sorry ("At most %i profile runs is supported.  Perhaps corrupted profile?",
 	     INT_MAX / REG_BR_PROB_BASE);
       return;
     }

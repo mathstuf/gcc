@@ -9822,8 +9822,8 @@ gfc_conv_expr (gfc_se * se, gfc_expr * expr)
 	  && gfc_may_be_finalized (expr->ts))
 	{
 	  gfc_warning (0, "The structure constructor at %C has been"
-			 " finalized. This feature was removed by f08/0011."
-			 " Use -std=f2018 or -std=gnu to eliminate the"
+			 " finalized.  This feature was removed by f08/0011."
+			 "  Use -std=f2018 or -std=gnu to eliminate the"
 			 " finalization.");
 	  symbol_attribute attr;
 	  attr.allocatable = attr.pointer = 0;
