@@ -3024,7 +3024,7 @@ variable_decl (int elem)
 	{
 	  if (!current_attr.pointer)
 	    {
-	      gfc_error ("Initialization at %C isn't for a pointer variable");
+	      gfc_error ("Initialization at %C is not for a pointer variable");
 	      m = MATCH_ERROR;
 	      goto cleanup;
 	    }
@@ -7224,7 +7224,7 @@ match_procedure_decl (void)
 	{
 	  if (!current_attr.pointer)
 	    {
-	      gfc_error ("Initialization at %C isn't for a pointer variable");
+	      gfc_error ("Initialization at %C is not for a pointer variable");
 	      m = MATCH_ERROR;
 	      goto cleanup;
 	    }
@@ -11560,7 +11560,7 @@ gfc_match_generic (void)
       if (!tb->is_generic)
 	{
 	  gcc_assert (op_type == INTERFACE_GENERIC);
-	  gfc_error ("There's already a non-generic procedure with binding name"
+	  gfc_error ("There is already a non-generic procedure with binding name"
 		     " %qs for the derived type %qs at %C",
 		     bind_name, block->name);
 	  goto error;

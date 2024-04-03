@@ -16104,7 +16104,7 @@ resolve_fl_parameter (gfc_symbol *sym)
       && !gfc_compare_types (&sym->ts, gfc_get_default_type (sym->name,
 							     sym->ns)))
     {
-      gfc_error ("Implicitly typed PARAMETER %qs at %L doesn't match a "
+      gfc_error ("Implicitly typed PARAMETER %qs at %L does not match a "
 		 "later IMPLICIT type", sym->name, &sym->declared_at);
       return false;
     }
@@ -16995,7 +16995,7 @@ resolve_symbol (gfc_symbol *sym)
       && (sym->ns->proc_name == NULL
 	  || (sym->ns->proc_name->attr.flavor != FL_MODULE
 	      && !sym->ns->proc_name->attr.is_main_program)))
-    gfc_error ("Threadprivate at %L isn't SAVEd", &sym->declared_at);
+    gfc_error ("Threadprivate at %L is not SAVEd", &sym->declared_at);
 
   /* Check omp declare target restrictions.  */
   if (sym->attr.omp_declare_target
@@ -17007,7 +17007,7 @@ resolve_symbol (gfc_symbol *sym)
 	  && (sym->ns->proc_name == NULL
 	      || (sym->ns->proc_name->attr.flavor != FL_MODULE
 		  && !sym->ns->proc_name->attr.is_main_program))))
-    gfc_error ("!$OMP DECLARE TARGET variable %qs at %L isn't SAVEd",
+    gfc_error ("!$OMP DECLARE TARGET variable %qs at %L is not SAVEd",
 	       sym->name, &sym->declared_at);
 
   /* If we have come this far we can apply default-initializers, as

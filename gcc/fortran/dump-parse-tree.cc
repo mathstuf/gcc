@@ -762,7 +762,7 @@ show_expr (gfc_expr *p)
       break;
 
     default:
-      gfc_internal_error ("show_expr(): Don't know how to show expr");
+      gfc_internal_error ("show_expr(): Do not know how to show expr");
     }
 }
 

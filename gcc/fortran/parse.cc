@@ -5407,7 +5407,7 @@ loop:
     case ST_ENDDO:
       if (s.ext.end_do_label != NULL
 	  && s.ext.end_do_label != gfc_statement_label)
-	gfc_error_now ("Statement label in ENDDO at %C doesn't match "
+	gfc_error_now ("Statement label in ENDDO at %C does not match "
 		       "DO label");
 
       if (gfc_statement_label != NULL)

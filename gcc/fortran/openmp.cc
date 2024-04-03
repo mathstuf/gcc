@@ -11277,7 +11277,7 @@ resolve_oacc_nested_loops (gfc_code *code, gfc_code* do_code, int collapse,
 		  || gfc_find_sym_in_expr (ivar, do_code->ext.iterator->end)
 		  || gfc_find_sym_in_expr (ivar, do_code->ext.iterator->step))
 		{
-		  gfc_error ("!$ACC LOOP %s loops don't form rectangular "
+		  gfc_error ("!$ACC LOOP %s loops do not form rectangular "
 			     "iteration space at %L", clause, &do_code->loc);
 		  break;
 		}

@@ -1712,7 +1712,7 @@ gfc_match_else (void)
 
   if (strcmp (name, gfc_current_block ()->name) != 0)
     {
-      gfc_error ("Label %qs at %C doesn't match IF label %qs",
+      gfc_error ("Label %qs at %C does not match IF label %qs",
 		 name, gfc_current_block ()->name);
       return MATCH_ERROR;
     }
@@ -1772,7 +1772,7 @@ gfc_match_elseif (void)
 
   if (strcmp (name, gfc_current_block ()->name) != 0)
     {
-      gfc_error ("Label %qs after %L doesn't match IF label %qs",
+      gfc_error ("Label %qs after %L does not match IF label %qs",
 		 name, &where, gfc_current_block ()->name);
       goto cleanup;
     }
@@ -7474,7 +7474,7 @@ gfc_match_elsewhere (void)
 
       if (strcmp (name, gfc_current_block ()->name) != 0)
 	{
-	  gfc_error ("Label %qs at %C doesn't match WHERE label %qs",
+	  gfc_error ("Label %qs at %C does not match WHERE label %qs",
 		     name, gfc_current_block ()->name);
 	  goto cleanup;
 	}

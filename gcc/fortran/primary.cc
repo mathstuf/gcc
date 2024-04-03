@@ -2760,7 +2760,7 @@ gfc_variable_attr (gfc_expr *expr, gfc_typespec *ts)
   if (expr->expr_type != EXPR_VARIABLE
       && expr->expr_type != EXPR_FUNCTION
       && !(expr->expr_type == EXPR_NULL && expr->ts.type != BT_UNKNOWN))
-    gfc_internal_error ("gfc_variable_attr(): Expression isn't a variable");
+    gfc_internal_error ("gfc_variable_attr(): Expression is not a variable");
 
   sym = expr->symtree->n.sym;
   attr = sym->attr;
@@ -2978,7 +2978,7 @@ caf_variable_attr (gfc_expr *expr, bool in_allocate, bool *refs_comp)
   gfc_component *comp;
 
   if (expr->expr_type != EXPR_VARIABLE && expr->expr_type != EXPR_FUNCTION)
-    gfc_internal_error ("gfc_caf_attr(): Expression isn't a variable");
+    gfc_internal_error ("gfc_caf_attr(): Expression is not a variable");
 
   sym = expr->symtree->n.sym;
   gfc_clear_attr (&attr);

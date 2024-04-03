@@ -1800,7 +1800,7 @@ gfc_get_symbol_decl (gfc_symbol * sym)
     gfc_fatal_error ("%s at %C has no default type", sym->name);
 
   if (sym->attr.intrinsic)
-    gfc_internal_error ("intrinsic variable which isn't a procedure");
+    gfc_internal_error ("intrinsic variable which is not a procedure");
 
   /* Create string length decl first so that they can be used in the
      type declaration.  For associate names, the target character
