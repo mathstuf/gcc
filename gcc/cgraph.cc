@@ -3404,14 +3404,14 @@ verify_speculative_call (struct cgraph_node *node, gimple *stmt,
 	if (direct->speculative_id >= num)
 	  {
 	    error ("direct call to %s in speculative call sequence has "
-		   "speculative_id %i out of range",
+		   "%<speculative_id%> %i out of range",
 		   direct->callee->dump_name (), direct->speculative_id);
 	    return true;
 	  }
 	if (direct_calls[direct->speculative_id])
 	  {
 	    error ("duplicate direct call to %s in speculative call sequence "
-		   "with speculative_id %i",
+		   "with %<speculative_id%> %i",
 		   direct->callee->dump_name (), direct->speculative_id);
 	    return true;
 	  }
@@ -3441,7 +3441,7 @@ verify_speculative_call (struct cgraph_node *node, gimple *stmt,
 	if (refs[ref->speculative_id])
 	  {
 	    error ("duplicate reference %s in speculative call sequence "
-		   "with speculative_id %i",
+		   "with %<speculative_id%> %i",
 		   ref->referred->dump_name (), ref->speculative_id);
 	    return true;
 	  }
@@ -3468,7 +3468,7 @@ verify_speculative_call (struct cgraph_node *node, gimple *stmt,
   if (num_targets != indirect->num_speculative_call_targets_p ())
     {
       error ("number of speculative targets %i mismatched with "
-	     "num_speculative_call_targets %i",
+	     "%<num_speculative_call_targets%> %i",
 	     num_targets,
 	     indirect->num_speculative_call_targets_p ());
       return true;
@@ -3520,7 +3520,7 @@ cgraph_node::verify_node (void)
     }
   if (tp_first_run < 0)
     {
-      error ("tp_first_run must be non-negative");
+      error ("%<tp_first_run%> must be non-negative");
       error_found = true;
     }
   if (!definition && !in_other_partition && local)
@@ -3547,12 +3547,12 @@ cgraph_node::verify_node (void)
     {
       if (calls_comdat_local && !same_comdat_group)
 	{
-	  error ("calls_comdat_local is set outside of a comdat group");
+	  error ("%<calls_comdat_local%> is set outside of a comdat group");
 	  error_found = true;
 	}
       if (!inlined_to && calls_comdat_local != check_calls_comdat_local_p ())
 	{
-	  error ("invalid calls_comdat_local flag");
+	  error ("invalid %<calls_comdat_local%> flag");
 	  error_found = true;
 	}
     }
@@ -3593,14 +3593,14 @@ cgraph_node::verify_node (void)
 	  || !e->indirect_info)
 	{
 	  error ("An indirect edge from %s is not marked as indirect or has "
-		 "associated indirect_info, the corresponding statement is: ",
+		 "associated %<indirect_info%>, the corresponding statement is: ",
 		 identifier_to_locale (e->caller->name ()));
 	  cgraph_debug_gimple_stmt (this_cfun, e->call_stmt);
 	  error_found = true;
 	}
       if (e->call_stmt && e->lto_stmt_uid)
 	{
-	  error ("edge has both call_stmt and lto_stmt_uid set");
+	  error ("edge has both %<call_stmt%> and %<lto_stmt_uid%> set");
 	  error_found = true;
 	}
     }
@@ -3622,7 +3622,7 @@ cgraph_node::verify_node (void)
 	      != (e->caller->inlined_to
 		  ? e->caller->inlined_to : e->caller))
 	    {
-	      error ("inlined_to pointer is wrong");
+	      error ("%<inlined_to%> pointer is wrong");
 	      error_found = true;
 	    }
 	  if (callers->next_caller)
@@ -3634,7 +3634,7 @@ cgraph_node::verify_node (void)
       else
 	if (inlined_to)
 	  {
-	    error ("inlined_to pointer set for noninline callers");
+	    error ("%<inlined_to%> pointer set for noninline callers");
 	    error_found = true;
 	  }
     }
@@ -3710,7 +3710,7 @@ cgraph_node::verify_node (void)
     {
       if (ref->stmt && ref->lto_stmt_uid)
 	{
-	  error ("reference has both stmt and lto_stmt_uid set");
+	  error ("reference has both stmt and %<lto_stmt_uid%> set");
 	  error_found = true;
 	}
       if (ref->speculative
@@ -3721,12 +3721,12 @@ cgraph_node::verify_node (void)
 
   if (!callers && inlined_to)
     {
-      error ("inlined_to pointer is set but no predecessors found");
+      error ("%<inlined_to%> pointer is set but no predecessors found");
       error_found = true;
     }
   if (inlined_to == this)
     {
-      error ("inlined_to pointer refers to itself");
+      error ("%<inlined_to%> pointer refers to itself");
       error_found = true;
     }
 
@@ -3737,7 +3737,7 @@ cgraph_node::verify_node (void)
 	{
 	  if (prev_sibling_clone->clone_of != clone_of)
 	    {
-	      error ("cgraph_node has wrong clone_of");
+	      error ("%<cgraph_node%> has wrong %<clone_of%>");
 	      error_found = true;
 	    }
 	}
@@ -3750,18 +3750,18 @@ cgraph_node::verify_node (void)
 	  break;
       if (n)
 	{
-	  error ("cgraph_node has wrong clone list");
+	  error ("%<cgraph_node%> has wrong clone list");
 	  error_found = true;
 	}
     }
   if ((prev_sibling_clone || next_sibling_clone) && !clone_of)
     {
-       error ("cgraph_node is in clone list but it is not clone");
+       error ("%<cgraph_node%> is in clone list but it is not clone");
        error_found = true;
     }
   if (!prev_sibling_clone && clone_of && clone_of->clones != this)
     {
-      error ("cgraph_node has wrong prev_clone pointer");
+      error ("%<cgraph_node%> has wrong %<prev_clone%> pointer");
       error_found = true;
     }
   if (prev_sibling_clone && prev_sibling_clone->next_sibling_clone != this)
@@ -3851,7 +3851,7 @@ cgraph_node::verify_node (void)
 			{
 			  if (e->aux)
 			    {
-			      error ("shared call_stmt:");
+			      error ("shared %<call_stmt%>:");
 			      cgraph_debug_gimple_stmt (this_cfun, stmt);
 			      error_found = true;
 			    }
@@ -3869,7 +3869,7 @@ cgraph_node::verify_node (void)
 			  else if (decl)
 			    {
 			      error ("an indirect edge with unknown callee "
-				     "corresponding to a call_stmt with "
+				     "corresponding to a %<call_stmt%> with "
 				     "a known declaration:");
 			      error_found = true;
 			      cgraph_debug_gimple_stmt (this_cfun, e->call_stmt);
@@ -3901,7 +3901,7 @@ cgraph_node::verify_node (void)
 	{
 	  if (!e->aux && !e->speculative)
 	    {
-	      error ("edge %s->%s has no corresponding call_stmt",
+	      error ("edge %s->%s has no corresponding %<call_stmt%>",
 		     identifier_to_locale (e->caller->name ()),
 		     identifier_to_locale (e->callee->name ()));
 	      cgraph_debug_gimple_stmt (this_cfun, e->call_stmt);
@@ -3913,7 +3913,7 @@ cgraph_node::verify_node (void)
 	{
 	  if (!e->aux && !e->speculative)
 	    {
-	      error ("an indirect edge from %s has no corresponding call_stmt",
+	      error ("an indirect edge from %s has no corresponding %<call_stmt%>",
 		     identifier_to_locale (e->caller->name ()));
 	      cgraph_debug_gimple_stmt (this_cfun, e->call_stmt);
 	      error_found = true;
@@ -3953,7 +3953,7 @@ cgraph_node::verify_node (void)
   if (error_found)
     {
       dump (stderr);
-      internal_error ("verify_cgraph_node failed");
+      internal_error ("%<verify_cgraph_node%> failed");
     }
   timevar_pop (TV_CGRAPH_VERIFY);
 }

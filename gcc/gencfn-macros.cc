@@ -192,14 +192,14 @@ main (int argc, char **argv)
     {
       const char *name = internal_fn_flt_names[i];
       if (!is_group (&builtins, name, flt_suffixes))
-	error ("DEF_INTERNAL_FLT_FN (%s) has no associated built-in"
+	error ("%<DEF_INTERNAL_FLT_FN%> (%s) has no associated built-in"
 	       " functions", name);
     }
   for (unsigned int i = 0; internal_fn_int_names[i]; ++i)
     {
       const char *name = internal_fn_int_names[i];
       if (!is_group (&builtins, name, int_suffixes))
-	error ("DEF_INTERNAL_INT_FN (%s) has no associated built-in"
+	error ("%<DEF_INTERNAL_INT_FN%> (%s) has no associated built-in"
 	       " functions", name);
     }
 

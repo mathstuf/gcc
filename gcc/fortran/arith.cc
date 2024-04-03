@@ -123,7 +123,7 @@ gfc_arith_error (arith code)
       break;
 
     default:
-      gfc_internal_error ("gfc_arith_error(): Bad error code");
+      gfc_internal_error ("%<gfc_arith_error()%>: Bad error code");
     }
 
   return p;

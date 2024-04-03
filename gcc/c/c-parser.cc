@@ -19004,7 +19004,7 @@ c_parser_omp_clause_dist_schedule (c_parser *parser, tree list)
 
   if (!c_parser_next_token_is_keyword (parser, RID_STATIC))
     {
-      c_parser_error (parser, "invalid dist_schedule kind");
+      c_parser_error (parser, "invalid %<dist_schedule%> kind");
       c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,
 				 "expected %<)%>");
       return list;
@@ -19083,7 +19083,7 @@ c_parser_omp_clause_proc_bind (c_parser *parser, tree list)
   return c;
 
  invalid_kind:
-  c_parser_error (parser, "invalid proc_bind kind");
+  c_parser_error (parser, "invalid %<proc_bind%> kind");
   parens.skip_until_found_close (parser);
   return list;
 }

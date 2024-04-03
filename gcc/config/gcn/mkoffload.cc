@@ -1224,11 +1224,11 @@ main (int argc, char **argv)
 
       in = fopen (omp_requires_file, "rb");
       if (!in)
-	fatal_error (input_location, "cannot open omp_requires file %qs",
+	fatal_error (input_location, "cannot open %<omp_requires%> file %qs",
 		     omp_requires_file);
       uint32_t omp_requires;
       if (fread (&omp_requires, sizeof (omp_requires), 1, in) != 1)
-	fatal_error (input_location, "cannot read omp_requires file %qs",
+	fatal_error (input_location, "cannot read %<omp_requires%> file %qs",
 		     omp_requires_file);
       fclose (in);
 

@@ -5537,7 +5537,7 @@ verify_gimple_in_cfg (struct function *fn, bool verify_nothrow, bool ice)
 
 	  if (gimple_bb (phi) != bb)
 	    {
-	      error ("gimple_bb (phi) is set to a wrong basic block");
+	      error ("%<gimple_bb%> (phi) is set to a wrong basic block");
 	      err2 = true;
 	    }
 
@@ -5592,7 +5592,7 @@ verify_gimple_in_cfg (struct function *fn, bool verify_nothrow, bool ice)
 
 	  if (gimple_bb (stmt) != bb)
 	    {
-	      error ("gimple_bb (stmt) is set to a wrong basic block");
+	      error ("%<gimple_bb%> (stmt) is set to a wrong basic block");
 	      err2 = true;
 	    }
 
@@ -5660,7 +5660,7 @@ verify_gimple_in_cfg (struct function *fn, bool verify_nothrow, bool ice)
       (&visited_throwing_stmts);
 
   if (ice && (err || eh_error_found))
-    internal_error ("verify_gimple failed");
+    internal_error ("%<verify_gimple%> failed");
 
   verify_histograms ();
   timevar_pop (TV_TREE_STMT_VERIFY);
@@ -5684,14 +5684,14 @@ gimple_verify_flow_info (void)
   if (ENTRY_BLOCK_PTR_FOR_FN (cfun)->il.gimple.seq
       || ENTRY_BLOCK_PTR_FOR_FN (cfun)->il.gimple.phi_nodes)
     {
-      error ("ENTRY_BLOCK has IL associated with it");
+      error ("%<ENTRY_BLOCK%> has IL associated with it");
       err = true;
     }
 
   if (EXIT_BLOCK_PTR_FOR_FN (cfun)->il.gimple.seq
       || EXIT_BLOCK_PTR_FOR_FN (cfun)->il.gimple.phi_nodes)
     {
-      error ("EXIT_BLOCK has IL associated with it");
+      error ("%<EXIT_BLOCK%> has IL associated with it");
       err = true;
     }
 
@@ -5832,7 +5832,7 @@ gimple_verify_flow_info (void)
 		}
 	      if (misplaced)
 		{
-		  error ("returns_twice call is %s in basic block %d",
+		  error ("%<returns_twice%> call is %s in basic block %d",
 			 misplaced, bb->index);
 		  print_gimple_stmt (stderr, stmt, 0, TDF_SLIM);
 		  err = true;
@@ -5872,7 +5872,7 @@ gimple_verify_flow_info (void)
 	  FOR_EACH_EDGE (e, ei, bb->succs)
 	    if (e->flags & (EDGE_TRUE_VALUE | EDGE_FALSE_VALUE))
 	      {
-		error ("true/false edge after a non-GIMPLE_COND in bb %d",
+		error ("true/false edge after a non-%<GIMPLE_COND%> in bb %d",
 		       bb->index);
 		err = true;
 	      }

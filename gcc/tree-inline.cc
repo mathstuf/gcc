@@ -3947,7 +3947,7 @@ inline_forbidden_p_stmt (gimple_stmt_iterator *gsi, bool *handled_ops_p,
 	{
 	  inline_forbidden_reason
 	    = G_("function %q+F can never be inlined because it uses "
-		 "alloca (override using the always_inline attribute)");
+		 "alloca (override using the %<always_inline%> attribute)");
 	  *handled_ops_p = true;
 	  return fn;
 	}

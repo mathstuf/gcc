@@ -1662,7 +1662,7 @@ c_parser_gimple_postfix_expression (gimple_parser &parser)
 		}
 	      if (! type)
 		{
-		  c_parser_error (parser, "invalid _Literal");
+		  c_parser_error (parser, "invalid %<_Literal%>");
 		  return expr;
 		}
 	      if (c_parser_next_token_is (parser, CPP_OPEN_BRACE))
@@ -1671,7 +1671,7 @@ c_parser_gimple_postfix_expression (gimple_parser &parser)
 		  if (!AGGREGATE_TYPE_P (type)
 		      && !VECTOR_TYPE_P (type))
 		    {
-		      c_parser_error (parser, "invalid type for _Literal with "
+		      c_parser_error (parser, "invalid type for %<_Literal%> with "
 				      "constructor");
 		      c_parser_skip_until_found (parser, CPP_CLOSE_BRACE,
 						 "expected %<}%>");

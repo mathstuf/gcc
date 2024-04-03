@@ -1141,7 +1141,7 @@ symtab_node::verify_base (void)
       hashed_node = symtab_node::get (decl);
       if (!hashed_node)
 	{
-	  error ("node not found node->decl->decl_with_vis.symtab_node");
+	  error ("node not found %<node->decl->decl_with_vis.symtab_node%>");
 	  error_found = true;
 	}
       if (hashed_node != this
@@ -1149,7 +1149,7 @@ symtab_node::verify_base (void)
 	      || !dyn_cast <cgraph_node *> (this)->clone_of
 	      || dyn_cast <cgraph_node *> (this)->clone_of->decl != decl))
 	{
-	  error ("node differs from node->decl->decl_with_vis.symtab_node");
+	  error ("node differs from %<node->decl->decl_with_vis.symtab_node%>");
 	  error_found = true;
 	}
     }
@@ -1190,7 +1190,7 @@ symtab_node::verify_base (void)
     }
   if (body_removed && definition)
     {
-      error ("node has body_removed but is definition");
+      error ("node has %<body_removed%> but is definition");
       error_found = true;
     }
   if (analyzed && !definition)
@@ -1210,12 +1210,12 @@ symtab_node::verify_base (void)
     }
   if (weakref && !transparent_alias)
     {
-      error ("node is weakref but not an transparent_alias");
+      error ("node is weakref but not an %<transparent_alias%>");
       error_found = true;
     }
   if (transparent_alias && !alias)
     {
-      error ("node is transparent_alias but not an alias");
+      error ("node is %<transparent_alias%> but not an alias");
       error_found = true;
     }
   if (symver && !alias)
@@ -1245,12 +1245,12 @@ symtab_node::verify_base (void)
 
       if (!n->get_comdat_group ())
 	{
-	  error ("node is in same_comdat_group list but has no comdat_group");
+	  error ("node is in %<same_comdat_group%> list but has no %<comdat_group%>");
 	  error_found = true;
 	}
       if (n->get_comdat_group () != get_comdat_group ())
 	{
-	  error ("same_comdat_group list across different groups");
+	  error ("%<same_comdat_group%> list across different groups");
 	  error_found = true;
 	}
       if (n->type != type)
@@ -1267,7 +1267,7 @@ symtab_node::verify_base (void)
 	{
 	  if (!n->same_comdat_group)
 	    {
-	      error ("same_comdat_group is not a circular list");
+	      error ("%<same_comdat_group%> is not a circular list");
 	      error_found = true;
 	      break;
 	    }
@@ -1292,7 +1292,7 @@ symtab_node::verify_base (void)
     }
   if (implicit_section && !get_section ())
     {
-      error ("implicit_section flag is set but section isn%'t");
+      error ("%<implicit_section%> flag is set but section isn%'t");
       error_found = true;
     }
   if (get_section () && get_comdat_group ()
@@ -1364,7 +1364,7 @@ symtab_node::verify (void)
     if (verify_base ())
       {
 	debug ();
-	internal_error ("symtab_node::verify failed");
+	internal_error ("%<symtab_node::verify%> failed");
       }
   timevar_pop (TV_CGRAPH_VERIFY);
 }
@@ -1405,8 +1405,8 @@ symtab_node::verify_symtab_nodes (void)
 		;
 	      if (!s || s == *entry)
 		{
-		  error ("Two symbols with same comdat_group are not linked by "
-			 "the same_comdat_group list.");
+		  error ("Two symbols with same %<comdat_group%> are not linked by "
+			 "the %<same_comdat_group%> list.");
 		  (*entry)->debug ();
 		  node->debug ();
 		  internal_error ("symtab_node::verify failed");

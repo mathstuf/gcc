@@ -739,20 +739,20 @@ verify_ssa_name (tree ssa_name, bool is_virtual)
 {
   if (TREE_CODE (ssa_name) != SSA_NAME)
     {
-      error ("expected an SSA_NAME object");
+      error ("expected an %<SSA_NAME%> object");
       return true;
     }
 
   if (SSA_NAME_IN_FREE_LIST (ssa_name))
     {
-      error ("found an SSA_NAME that had been released into the free pool");
+      error ("found an %<SSA_NAME%> that had been released into the free pool");
       return true;
     }
 
   if (SSA_NAME_VAR (ssa_name) != NULL_TREE
       && TREE_TYPE (ssa_name) != TREE_TYPE (SSA_NAME_VAR (ssa_name)))
     {
-      error ("type mismatch between an SSA_NAME and its symbol");
+      error ("type mismatch between an %<SSA_NAME%> and its symbol");
       return true;
     }
 
@@ -807,13 +807,13 @@ verify_def (basic_block bb, basic_block *definition_block, tree ssa_name,
       && TREE_CODE (SSA_NAME_VAR (ssa_name)) == RESULT_DECL
       && DECL_BY_REFERENCE (SSA_NAME_VAR (ssa_name)))
     {
-      error ("RESULT_DECL should be read only when DECL_BY_REFERENCE is set");
+      error ("%<RESULT_DECL%> should be read only when %<DECL_BY_REFERENCE%> is set");
       goto err;
     }
 
   if (definition_block[SSA_NAME_VERSION (ssa_name)])
     {
-      error ("SSA_NAME created in two different blocks %i and %i",
+      error ("%<SSA_NAME%> created in two different blocks %i and %i",
 	     definition_block[SSA_NAME_VERSION (ssa_name)]->index, bb->index);
       goto err;
     }
@@ -822,7 +822,7 @@ verify_def (basic_block bb, basic_block *definition_block, tree ssa_name,
 
   if (SSA_NAME_DEF_STMT (ssa_name) != stmt)
     {
-      error ("SSA_NAME_DEF_STMT is wrong");
+      error ("%<SSA_NAME_DEF_STMT%> is wrong");
       fprintf (stderr, "Expected definition statement:\n");
       print_gimple_stmt (stderr, SSA_NAME_DEF_STMT (ssa_name), 4, TDF_VOPS);
       fprintf (stderr, "\nActual definition statement:\n");
@@ -895,7 +895,7 @@ verify_use (basic_block bb, basic_block def_bb, use_operand_p use_p,
   if (check_abnormal
       && !SSA_NAME_OCCURS_IN_ABNORMAL_PHI (ssa_name))
     {
-      error ("SSA_NAME_OCCURS_IN_ABNORMAL_PHI should be set");
+      error ("%<SSA_NAME_OCCURS_IN_ABNORMAL_PHI%> should be set");
       err = true;
     }
 
@@ -903,7 +903,7 @@ verify_use (basic_block bb, basic_block def_bb, use_operand_p use_p,
      element to make sure it's the same.  */
   if (use_p->prev == NULL)
     {
-      error ("no immediate_use list");
+      error ("no %<immediate_use%> list");
       err = true;
     }
   else
@@ -972,13 +972,13 @@ verify_phi_args (gphi *phi, basic_block bb, basic_block *definition_block)
 
       if (TREE_CODE (op) != SSA_NAME && !is_gimple_min_invariant (op))
 	{
-	  error ("PHI argument is not SSA_NAME, or invariant");
+	  error ("PHI argument is not %<SSA_NAME%>, or invariant");
 	  err = true;
 	}
 
       if ((e->flags & EDGE_ABNORMAL) && TREE_CODE (op) != SSA_NAME)
 	{
-	  error ("PHI argument on abnormal edge is not SSA_NAME");
+	  error ("PHI argument on abnormal edge is not %<SSA_NAME%>");
 	  err = true;
 	}
 
@@ -1200,7 +1200,7 @@ verify_ssa (bool check_modified_stmt, bool check_ssa_operands)
   return;
 
 err:
-  internal_error ("verify_ssa failed");
+  internal_error ("%<verify_ssa%> failed");
 }
 
 #if __GNUC__ >= 10

@@ -165,16 +165,16 @@ def_target_insn (const char *name, const char *prototype)
       unsigned int actual_ops = stats.num_generator_args;
       if (opno == required_ops && opno != actual_ops)
 	error_at (get_file_location (insn),
-		  "%qs must have %d operands (excluding match_dups)",
+		  "%qs must have %d operands (excluding %<match_dups%>)",
 		  name, required_ops);
       else if (actual_ops < required_ops)
 	error_at (get_file_location (insn),
-		  "%qs must have at least %d operands (excluding match_dups)",
+		  "%qs must have at least %d operands (excluding %<match_dups%>)",
 		  name, required_ops);
       else if (actual_ops > opno)
 	error_at (get_file_location (insn),
 		  "%qs must have no more than %d operands"
-		  " (excluding match_dups)", name, opno);
+		  " (excluding %<match_dups%>)", name, opno);
 
       const char *test = XSTR (insn, 2);
       truth = maybe_eval_c_test (test);

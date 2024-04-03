@@ -1973,10 +1973,10 @@ input_offload_tables (bool do_force_output)
 #ifdef ACCEL_COMPILER
   char *omp_requires_file = getenv ("GCC_OFFLOAD_OMP_REQUIRES_FILE");
   if (omp_requires_file == NULL || omp_requires_file[0] == '\0')
-    fatal_error (input_location, "GCC_OFFLOAD_OMP_REQUIRES_FILE unset");
+    fatal_error (input_location, "%<GCC_OFFLOAD_OMP_REQUIRES_FILE%> unset");
   FILE *f = fopen (omp_requires_file, "wb");
   if (!f)
-    fatal_error (input_location, "Cannot open omp_requires file %qs",
+    fatal_error (input_location, "Cannot open %<omp_requires%> file %qs",
 		 omp_requires_file);
   uint32_t req_mask = omp_requires_mask;
   fwrite (&req_mask, sizeof (req_mask), 1, f);

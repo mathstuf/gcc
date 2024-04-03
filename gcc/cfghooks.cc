@@ -123,7 +123,7 @@ verify_flow_info (void)
 
       if (bb->prev_bb != last_bb_seen)
 	{
-	  error ("prev_bb of %d should be %d, not %d",
+	  error ("%<prev_bb%> of %d should be %d, not %d",
 		 bb->index, last_bb_seen->index, bb->prev_bb->index);
 	  err = true;
 	}
@@ -140,19 +140,19 @@ verify_flow_info (void)
 
       if (bb->loop_father != NULL && current_loops == NULL)
 	{
-	  error ("verify_flow_info: Block %i has loop_father, but there are no loops",
+	  error ("%<verify_flow_info%>: Block %i has loop_father, but there are no loops",
 		 bb->index);
 	  err = true;
 	}
       if (bb->loop_father == NULL && current_loops != NULL)
 	{
-	  error ("verify_flow_info: Block %i lacks loop_father", bb->index);
+	  error ("%<verify_flow_info%>: Block %i lacks loop_father", bb->index);
 	  err = true;
 	}
 
       if (!bb->count.verify ())
 	{
-	  error ("verify_flow_info: Wrong count of block %i", bb->index);
+	  error ("%<verify_flow_info%>: Wrong count of block %i", bb->index);
 	  err = true;
 	}
       /* FIXME: Graphite and SLJL and target code still tends to produce
@@ -160,13 +160,13 @@ verify_flow_info (void)
       if (profile_status_for_fn (cfun) >= PROFILE_GUESSED
           && !bb->count.initialized_p () && !flag_graphite && 0)
 	{
-	  error ("verify_flow_info: Missing count of block %i", bb->index);
+	  error ("%<verify_flow_info%>: Missing count of block %i", bb->index);
 	  err = true;
 	}
 
       if (bb->flags & ~cfun->cfg->bb_flags_allocated)
 	{
-	  error ("verify_flow_info: unallocated flag set on BB %d", bb->index);
+	  error ("%<verify_flow_info%>: unallocated flag set on BB %d", bb->index);
 	  err = true;
 	}
 
@@ -174,7 +174,7 @@ verify_flow_info (void)
 	{
 	  if (last_visited [e->dest->index] == bb)
 	    {
-	      error ("verify_flow_info: Duplicate edge %i->%i",
+	      error ("%<verify_flow_info%>: Duplicate edge %i->%i",
 		     e->src->index, e->dest->index);
 	      err = true;
 	    }
@@ -189,7 +189,7 @@ verify_flow_info (void)
 	    }
 	  if (!e->probability.verify ())
 	    {
-	      error ("verify_flow_info: Wrong probability of edge %i->%i",
+	      error ("%<verify_flow_info%>: Wrong probability of edge %i->%i",
 		     e->src->index, e->dest->index);
 	      err = true;
 	    }
@@ -201,7 +201,7 @@ verify_flow_info (void)
 
 	  if (e->src != bb)
 	    {
-	      error ("verify_flow_info: Basic block %d succ edge is corrupted",
+	      error ("%<verify_flow_info%>: Basic block %d succ edge is corrupted",
 		     bb->index);
 	      fprintf (stderr, "Predecessor: ");
 	      dump_edge_info (stderr, e, TDF_DETAILS, 0);
@@ -213,7 +213,7 @@ verify_flow_info (void)
 
 	  if (e->flags & ~cfun->cfg->edge_flags_allocated)
 	    {
-	      error ("verify_flow_info: unallocated edge flag set on %d -> %d",
+	      error ("%<verify_flow_info%>: unallocated edge flag set on %d -> %d",
 		     e->src->index, e->dest->index);
 	      err = true;
 	    }
@@ -242,7 +242,7 @@ verify_flow_info (void)
 	  if (ei.index != e->dest_idx)
 	    {
 	      error ("basic block %d pred edge is corrupted", bb->index);
-	      error ("its dest_idx should be %d, not %d",
+	      error ("its %<dest_idx%> should be %d, not %d",
 		     ei.index, e->dest_idx);
 	      fputs ("Predecessor: ", stderr);
 	      dump_edge_info (stderr, e, TDF_DETAILS, 0);
@@ -284,7 +284,7 @@ verify_flow_info (void)
       err = true;
 
   if (err)
-    internal_error ("verify_flow_info failed");
+    internal_error ("%<verify_flow_info%> failed");
   timevar_pop (TV_CFG_VERIFY);
 }
 
@@ -342,7 +342,7 @@ void
 dump_bb_for_graph (pretty_printer *pp, basic_block bb)
 {
   if (!cfg_hooks->dump_bb_for_graph)
-    internal_error ("%s does not support dump_bb_for_graph",
+    internal_error ("%s does not support %<dump_bb_for_graph%>",
 		    cfg_hooks->name);
   /* TODO: Add pretty printer for counter.  */
   if (bb->count.initialized_p ())
@@ -385,7 +385,7 @@ redirect_edge_and_branch (edge e, basic_block dest)
   edge ret;
 
   if (!cfg_hooks->redirect_edge_and_branch)
-    internal_error ("%s does not support redirect_edge_and_branch",
+    internal_error ("%s does not support %<redirect_edge_and_branch%>",
 		    cfg_hooks->name);
 
   ret = cfg_hooks->redirect_edge_and_branch (e, dest);
@@ -405,7 +405,7 @@ bool
 can_remove_branch_p (const_edge e)
 {
   if (!cfg_hooks->can_remove_branch_p)
-    internal_error ("%s does not support can_remove_branch_p",
+    internal_error ("%s does not support %<can_remove_branch_p%>",
 		    cfg_hooks->name);
 
   if (EDGE_COUNT (e->src->succs) != 2)
@@ -499,7 +499,7 @@ redirect_edge_and_branch_force (edge e, basic_block dest)
   basic_block ret, src = e->src;
 
   if (!cfg_hooks->redirect_edge_and_branch_force)
-    internal_error ("%s does not support redirect_edge_and_branch_force",
+    internal_error ("%s does not support %<redirect_edge_and_branch_force%>",
 		    cfg_hooks->name);
 
   if (current_loops != NULL)
@@ -537,7 +537,7 @@ split_block_1 (basic_block bb, void *i)
   edge res;
 
   if (!cfg_hooks->split_block)
-    internal_error ("%s does not support split_block", cfg_hooks->name);
+    internal_error ("%s does not support %<split_block%>", cfg_hooks->name);
 
   new_bb = cfg_hooks->split_block (bb, i);
   if (!new_bb)
@@ -602,7 +602,7 @@ move_block_after (basic_block bb, basic_block after)
   bool ret;
 
   if (!cfg_hooks->move_block_after)
-    internal_error ("%s does not support move_block_after", cfg_hooks->name);
+    internal_error ("%s does not support %<move_block_after%>", cfg_hooks->name);
 
   ret = cfg_hooks->move_block_after (bb, after);
 
@@ -615,7 +615,7 @@ void
 delete_basic_block (basic_block bb)
 {
   if (!cfg_hooks->delete_basic_block)
-    internal_error ("%s does not support delete_basic_block", cfg_hooks->name);
+    internal_error ("%s does not support %<delete_basic_block%>", cfg_hooks->name);
 
   cfg_hooks->delete_basic_block (bb);
 
@@ -662,7 +662,7 @@ split_edge (edge e)
   basic_block src = e->src, dest = e->dest;
 
   if (!cfg_hooks->split_edge)
-    internal_error ("%s does not support split_edge", cfg_hooks->name);
+    internal_error ("%s does not support %<split_edge%>", cfg_hooks->name);
 
   if (current_loops != NULL)
     rescan_loop_exit (e, false, true);
@@ -740,7 +740,7 @@ create_basic_block_1 (void *head, void *end, basic_block after)
   basic_block ret;
 
   if (!cfg_hooks->create_basic_block)
-    internal_error ("%s does not support create_basic_block", cfg_hooks->name);
+    internal_error ("%s does not support %<create_basic_block%>", cfg_hooks->name);
 
   ret = cfg_hooks->create_basic_block (head, end, after);
 
@@ -781,7 +781,7 @@ can_merge_blocks_p (basic_block bb1, basic_block bb2)
   bool ret;
 
   if (!cfg_hooks->can_merge_blocks_p)
-    internal_error ("%s does not support can_merge_blocks_p", cfg_hooks->name);
+    internal_error ("%s does not support %<can_merge_blocks_p%>", cfg_hooks->name);
 
   ret = cfg_hooks->can_merge_blocks_p (bb1, bb2);
 
@@ -792,7 +792,7 @@ void
 predict_edge (edge e, enum br_predictor predictor, int probability)
 {
   if (!cfg_hooks->predict_edge)
-    internal_error ("%s does not support predict_edge", cfg_hooks->name);
+    internal_error ("%s does not support %<predict_edge%>", cfg_hooks->name);
 
   cfg_hooks->predict_edge (e, predictor, probability);
 }
@@ -801,7 +801,7 @@ bool
 predicted_by_p (const_basic_block bb, enum br_predictor predictor)
 {
   if (!cfg_hooks->predict_edge)
-    internal_error ("%s does not support predicted_by_p", cfg_hooks->name);
+    internal_error ("%s does not support %<predicted_by_p%>", cfg_hooks->name);
 
   return cfg_hooks->predicted_by_p (bb, predictor);
 }
@@ -815,7 +815,7 @@ merge_blocks (basic_block a, basic_block b)
   edge_iterator ei;
 
   if (!cfg_hooks->merge_blocks)
-    internal_error ("%s does not support merge_blocks", cfg_hooks->name);
+    internal_error ("%s does not support %<merge_blocks%>", cfg_hooks->name);
 
   cfg_hooks->merge_blocks (a, b);
 
@@ -896,7 +896,7 @@ make_forwarder_block (basic_block bb, bool (*redirect_edge_p) (edge),
   class loop *loop, *ploop, *cloop;
 
   if (!cfg_hooks->make_forwarder_block)
-    internal_error ("%s does not support make_forwarder_block",
+    internal_error ("%s does not support %<make_forwarder_block%>",
 		    cfg_hooks->name);
 
   fallthru = split_block_after_labels (bb);
@@ -1045,7 +1045,7 @@ force_nonfallthru (edge e)
   basic_block ret, src = e->src;
 
   if (!cfg_hooks->force_nonfallthru)
-    internal_error ("%s does not support force_nonfallthru",
+    internal_error ("%s does not support %<force_nonfallthru%>",
 		    cfg_hooks->name);
 
   ret = cfg_hooks->force_nonfallthru (e);
@@ -1079,7 +1079,7 @@ bool
 can_duplicate_block_p (const_basic_block bb)
 {
   if (!cfg_hooks->can_duplicate_block_p)
-    internal_error ("%s does not support can_duplicate_block_p",
+    internal_error ("%s does not support %<can_duplicate_block_p%>",
 		    cfg_hooks->name);
 
   if (bb == EXIT_BLOCK_PTR_FOR_FN (cfun) || bb == ENTRY_BLOCK_PTR_FOR_FN (cfun))
@@ -1108,7 +1108,7 @@ duplicate_block (basic_block bb, edge e, basic_block after, copy_bb_data *id)
   edge_iterator ei;
 
   if (!cfg_hooks->duplicate_block)
-    internal_error ("%s does not support duplicate_block",
+    internal_error ("%s does not support %<duplicate_block%>",
 		    cfg_hooks->name);
 
   if (bb->count < new_count)
@@ -1183,7 +1183,7 @@ bool
 block_ends_with_call_p (basic_block bb)
 {
   if (!cfg_hooks->block_ends_with_call_p)
-    internal_error ("%s does not support block_ends_with_call_p", cfg_hooks->name);
+    internal_error ("%s does not support %<block_ends_with_call_p%>", cfg_hooks->name);
 
   return (cfg_hooks->block_ends_with_call_p) (bb);
 }
@@ -1194,7 +1194,7 @@ bool
 block_ends_with_condjump_p (const_basic_block bb)
 {
   if (!cfg_hooks->block_ends_with_condjump_p)
-    internal_error ("%s does not support block_ends_with_condjump_p",
+    internal_error ("%s does not support %<block_ends_with_condjump_p%>",
 		    cfg_hooks->name);
 
   return (cfg_hooks->block_ends_with_condjump_p) (bb);
@@ -1212,7 +1212,7 @@ int
 flow_call_edges_add (sbitmap blocks)
 {
   if (!cfg_hooks->flow_call_edges_add)
-    internal_error ("%s does not support flow_call_edges_add",
+    internal_error ("%s does not support %<flow_call_edges_add%>",
 		    cfg_hooks->name);
 
   return (cfg_hooks->flow_call_edges_add) (blocks);

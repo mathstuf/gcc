@@ -2605,8 +2605,8 @@ rtl_verify_edges (void)
 	    {
 	      if (profile_status_for_fn (cfun) != PROFILE_ABSENT)
 		{
-		  error ("verify_flow_info: "
-			 "REG_BR_PROB is set but cfg probability is not");
+		  error ("%<verify_flow_info%>: "
+			 "%<REG_BR_PROB%> is set but cfg probability is not");
 		  err = true;
 		}
 	    }
@@ -2614,7 +2614,7 @@ rtl_verify_edges (void)
 	           != BRANCH_EDGE (bb)->probability.to_reg_br_prob_note ()
 	           && profile_status_for_fn (cfun) != PROFILE_ABSENT)
 	    {
-	      error ("verify_flow_info: REG_BR_PROB does not match cfg %i %i",
+	      error ("%<verify_flow_info%>: %<REG_BR_PROB%> does not match cfg %i %i",
 		     XINT (note, 0),
 		     BRANCH_EDGE (bb)->probability.to_reg_br_prob_note ());
 	      err = true;
@@ -2636,7 +2636,7 @@ rtl_verify_edges (void)
 	    {
 	      if (!is_crossing)
 		{
-		  error ("EDGE_CROSSING incorrectly set across same section");
+		  error ("%<EDGE_CROSSING%> incorrectly set across same section");
 		  err = true;
 		}
 	      if (e->flags & EDGE_FALLTHRU)
@@ -2660,7 +2660,7 @@ rtl_verify_edges (void)
 	    }
 	  else if (is_crossing)
 	    {
-	      error ("EDGE_CROSSING missing across section boundary");
+	      error ("%<EDGE_CROSSING%> missing across section boundary");
 	      err = true;
 	    }
 
@@ -2697,7 +2697,7 @@ rtl_verify_edges (void)
 
       if (n_eh && !find_reg_note (BB_END (bb), REG_EH_REGION, NULL_RTX))
 	{
-	  error ("missing REG_EH_REGION note at the end of bb %i", bb->index);
+	  error ("missing %<REG_EH_REGION%> note at the end of bb %i", bb->index);
 	  err = true;
 	}
       if (n_eh > 1)
@@ -2800,7 +2800,7 @@ rtl_verify_bb_insns (void)
 	{
 	  if (BB_END (bb) == x)
 	    {
-	      error ("NOTE_INSN_BASIC_BLOCK is missing for block %d",
+	      error ("%<NOTE_INSN_BASIC_BLOCK%> is missing for block %d",
 		     bb->index);
 	      err = true;
 	    }
@@ -2823,7 +2823,7 @@ rtl_verify_bb_insns (void)
 	  {
 	    if (NOTE_INSN_BASIC_BLOCK_P (x))
 	      {
-		error ("NOTE_INSN_BASIC_BLOCK %d in middle of basic block %d",
+		error ("%<NOTE_INSN_BASIC_BLOCK%> %d in middle of basic block %d",
 		       INSN_UID (x), bb->index);
 		err = true;
 	      }
@@ -2859,7 +2859,7 @@ rtl_verify_bb_pointers (void)
 
       if (!(bb->flags & BB_RTL))
 	{
-	  error ("BB_RTL flag not set for block %d", bb->index);
+	  error ("%<BB_RTL%> flag not set for block %d", bb->index);
 	  err = true;
 	}
 
@@ -3058,7 +3058,7 @@ rtl_verify_fallthru (void)
 	  if (e->src->next_bb != e->dest)
 	    {
 	      error
-		("verify_flow_info: Incorrect blocks for fallthru %i->%i",
+		("%<verify_flow_info%>: Incorrect blocks for fallthru %i->%i",
 		 e->src->index, e->dest->index);
 	      err = true;
 	    }
@@ -3067,7 +3067,7 @@ rtl_verify_fallthru (void)
 		 insn = NEXT_INSN (insn))
 	      if (BARRIER_P (insn) || NONDEBUG_INSN_P (insn))
 		{
-		  error ("verify_flow_info: Incorrect fallthru %i->%i",
+		  error ("%<verify_flow_info%>: Incorrect fallthru %i->%i",
 			 e->src->index, e->dest->index);
 		  error ("wrong insn in the fallthru edge");
 		  debug_rtx (insn);
@@ -3142,7 +3142,7 @@ rtl_verify_bb_layout (void)
 
   if (num_bb_notes != n_basic_blocks_for_fn (cfun) - NUM_FIXED_BLOCKS)
     internal_error
-      ("number of bb notes in insn chain (%d) != n_basic_blocks (%d)",
+      ("number of bb notes in insn chain (%d) != %<n_basic_blocks%> (%d)",
        num_bb_notes, n_basic_blocks_for_fn (cfun));
 
    return err;
