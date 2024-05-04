@@ -3600,7 +3600,7 @@ check_plain (location_t format_string_loc, tree format_string_cst,
 
 	  if (format_warning_substr (format_string_loc, format_string_cst,
 				     fmtchrpos, fmtchrpos + nchars, opt,
-				     "bare apostrophe %<'%> in format"))
+				     "bare apostrophe %<%'%> in format"))
 	    inform (format_string_loc,
 		    "if avoiding the apostrophe is not feasible, enclose "
 		    "it in a pair of %qs and %qs directives instead",
